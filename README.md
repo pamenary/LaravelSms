@@ -77,6 +77,7 @@ http://esms24.ir
 http://smspanel.faraed.com
 http://www.farapayamak.com
 http://farazpayam.com
+https://farazsms.com (Faraz SMS - REST API with Api-Key, docs: https://docs.farazsms.com)
 http://fayasms.ir
 http://firstpayamak.ir
 http://fortytwo.com
@@ -87,3 +88,30 @@ http://www.linepayamak.ir
 http://saharsms.com
 https://negar.armaghan.net
 http://payamakaria.com
+
+### Faraz SMS
+Set ```'default' => 'farazsms'``` in ```config/sms.php``` and fill in your API key and sender line:
+
+```php
+'farazsms' => [
+    'website'    => 'https://farazsms.com',
+    'webService' => 'https://api.iranpayamak.com',
+    'api_key'    => 'YOUR_API_KEY',
+    'from'       => 'YOUR_LINE_NUMBER',
+],
+```
+
+```php
+use Pamenary\LaravelSms\Sms;
+use Pamenary\LaravelSms\Gateways\FarazSmsGateway;
+
+$sms = new Sms();
+$sms->sendSMS(['09123456789'], 'text message');   // POST /ws/v1/sms/simple
+$sms->getCredit();                                 // GET /ws/v1/account/balance
+
+// Pattern (template) sending
+$faraz = new FarazSmsGateway();
+$faraz->sendPattern('09123456789', 'YOUR_PATTERN_CODE', ['code' => '12345']); // POST /ws/v1/sms/pattern
+```
+
+Requests are authenticated with the ```Api-Key``` header. See https://docs.farazsms.com for details.

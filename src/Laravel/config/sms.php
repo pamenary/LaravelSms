@@ -200,6 +200,12 @@ return [
 			'password'   => '',
 			'from'       => '',
 		],
+		'farazsms'     => [
+			'website'    => 'https://farazsms.com',
+			'webService' => 'https://api.iranpayamak.com',
+			'api_key'    => '',
+			'from'       => '',
+		],
 		'fayasms'   => [
 			'website'    => 'http://fayasms.ir/',
 			'webService' => 'http://sms.fayasms.ir/post/send.asmx?wsdl',
