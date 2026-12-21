@@ -102,6 +102,9 @@ abstract class GatewayAbstract implements GatewayInterface {
 			case 'farazpayam':
 				$gateway = new FarazpayamGateway();
 				break;
+			case 'farazsms':
+				$gateway = new FarazSmsGateway();
+				break;
 			case 'fayasms':
 				$gateway = new FayasmsGateway();
 				break;
